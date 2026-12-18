@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>ThriftLoop – campus marketplace</title>
+<meta name="claude:search" content="ThriftLoop is a campus-only marketplace where students buy and sell used books, hostel items and electronics. Pages include a home page with course recommendations and a pickup map, a shop, sign in, sign up and a checkout form. Yellow and black styling with a dark and light mode toggle. Similar to OLX or a college thrift store.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--sf:#141414;--sf2:#1d1d1d;--tx:#f5f2e8;--mut:#a39f90;--ln:#2e2e2a;--ac:#ffc400;--on:#000;--er:#ff6b5a;
+--hd:'Bricolage Grotesque','Arial Black',sans-serif;--bd:'Instrument Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fffdf6;--sf:#fff;--sf2:#f6f1de;--tx:#111;--mut:#6b6757;--ln:#e2dcc4;--ac:#ffc400;--on:#000;--er:#c4301f}}
+:root[data-theme="light"]{--bg:#fffdf6;--sf:#fff;--sf2:#f6f1de;--tx:#111;--mut:#6b6757;--ln:#e2dcc4;--ac:#ffc400;--on:#000;--er:#c4301f}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 var(--bd);transition:background .25s,color .25s}
+h1,h2,h3{font-family:var(--hd);line-height:1.05;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}
+.logo{font:800 24px var(--hd);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{width:26px;height:26px;border-radius:50%;border:5px solid var(--ac);display:inline-block}
+.nav a.l{text-decoration:none;color:var(--mut);font-weight:500}
+.nav a.l:hover,.nav a.l.on{color:var(--tx)}
+.btn{background:var(--ac);color:var(--on);border:2px solid var(--ac);padding:10px 18px;border-radius:8px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.07)}
+.btn.o{background:transparent;color:var(--tx);border-color:var(--ln)}
+.btn.o:hover{border-color:var(--ac)}
+.ic{background:none;border:1px solid var(--ln);border-radius:8px;width:40px;height:40px;cursor:pointer}
+.ic:hover{border-color:var(--ac)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:56px 0 40px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800}
+.hero h1 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--ac) 62%)}
+.hero p{color:var(--mut);max-width:46ch;margin:18px 0 26px;font-size:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.tagstack{position:relative;height:330px}
+.tag{position:absolute;width:230px;background:var(--ac);color:#000;border-radius:14px;padding:46px 18px 18px;box-shadow:0 0 0 2px #000 inset}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg)}
+.tag b{font:800 34px var(--hd);display:block}
+.tag span{font-size:14px}
+.tag:nth-child(1){left:0;top:30px;transform:rotate(-7deg)}
+.tag:nth-child(2){left:120px;top:0;transform:rotate(4deg);background:var(--tx)}
+.tag:nth-child(3){left:60px;top:150px;transform:rotate(-2deg);background:var(--sf2);color:var(--tx);box-shadow:0 0 0 2px var(--ac) inset}
+section{padding:36px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.sh h2{font-size:32px}
+.sh p{margin:6px 0 0;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:19px}
+.card .m{color:var(--mut);font-size:14px}
+.card .pr{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.card .pr b{font:800 26px var(--hd)}
+.card s{color:var(--mut)}
+.pill{align-self:flex-start;background:var(--sf2);border:1px solid var(--ln);border-radius:99px;padding:2px 10px;font-size:13px}
+.sale{display:flex;align-items:center;gap:14px;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ac);border-radius:10px;padding:14px 18px}
+.sale div{flex:1}
+.sw{width:50px;height:28px;border-radius:99px;background:var(--sf2);border:1px solid var(--ln);position:relative;cursor:pointer;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mut);transition:.2s}
+.sw[aria-checked=true]{background:var(--ac)}
+.sw[aria-checked=true]::after{left:25px;background:#000}
+.mapbox{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}
+.mapbox svg{width:100%;height:auto;background:var(--sf);border:1px solid var(--ln);border-radius:12px}
+.pt{cursor:pointer}
+.pt circle{fill:var(--ac);stroke:#000;stroke-width:2}
+.pt.sel circle{fill:var(--tx);stroke:var(--ac);stroke-width:4}
+.pt text{fill:var(--tx);font:600 12px var(--bd)}
+.plist{display:grid;gap:10px}
+.plist button{text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;cursor:pointer}
+.plist button.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.plist small{display:block;color:var(--mut)}
+.bld{fill:var(--sf2);stroke:var(--ln)}
+.bl{fill:var(--mut);font:12px var(--bd)}
+.auth{max-width:420px;margin:48px auto}
+.auth h1{font-size:40px;margin-bottom:6px}
+.auth>p{color:var(--mut);margin:0 0 22px}
+.f{display:grid;gap:14px}
+.fld label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+.fld input,.fld select{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:11px 12px}
+.fld input:focus,.fld select:focus{border-color:var(--ac)}
+.fld .e{color:var(--er);font-size:13px;min-height:0;display:none;margin-top:4px}
+.fld.bad input,.fld.bad select{border-color:var(--er)}
+.fld.bad .e{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.co{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;padding:36px 0;align-items:start}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:22px}
+.box h2{font-size:24px;margin-bottom:16px}
+.box+.box{margin-top:18px}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pay label{border:1px solid var(--ln);border-radius:8px;padding:9px 14px;cursor:pointer}
+.pay input{accent-color:var(--ac);margin-right:6px}
+.pay label:has(input:checked){border-color:var(--ac);background:var(--sf2)}
+.li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.li button{background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;padding:0}
+.tot{display:flex;justify-content:space-between;padding:6px 0}
+.tot.g{font:800 24px var(--hd);border-top:2px solid var(--ac);margin-top:8px;padding-top:12px}
+.empty{text-align:center;padding:60px 20px;color:var(--mut)}
+.ok{text-align:center;max-width:520px;margin:60px auto}
+.ok h1{font-size:44px;margin:12px 0}
+.ok .ring{width:72px;height:72px;border-radius:50%;background:var(--ac);color:#000;display:grid;place-items:center;font:800 36px var(--hd);margin:0 auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:6px 14px;cursor:pointer}
+.chips button.on{background:var(--ac);color:#000;border-color:var(--ac)}
+footer{border-top:1px solid var(--ln);color:var(--mut);padding:26px 0;margin-top:30px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ac);color:#000;font-weight:600;padding:10px 18px;border-radius:8px;z-index:9}
+@media(max-width:760px){.hero,.mapbox,.co{grid-template-columns:1fr}.tagstack{height:300px}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav" id="nav"></div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap">ThriftLoop is a college project. Payments on this site are a demo and no money is charged.</div></footer>
+<script>
+var ITEMS=[
+{id:1,t:'Introduction to Algorithms (Cormen)',p:300,c:'Books',co:'CS',n:'Light pencil notes, good binding'},
+{id:2,t:'Operating System Concepts',p:250,c:'Books',co:'CS',n:'Silberschatz, 9th edition'},
+{id:3,t:'Engineering Mechanics',p:180,c:'Books',co:'ME',n:'Clean copy, no highlights'},
+{id:4,t:'Basic Electronics Lab Kit',p:420,c:'Electronics',co:'EC',n:'Breadboard, resistors, jumper wires'},
+{id:5,t:'Casio fx-991EX Calculator',p:650,c:'Electronics',co:'All',n:'Works fine, new battery'},
+{id:6,t:'Study Table Lamp',p:200,c:'Hostel',co:'All',n:'USB powered, 3 brightness levels'},
+{id:7,t:'Foldable Bucket and Mug Set',p:120,c:'Hostel',co:'All',n:'Used one year'},
+{id:8,t:'Boat Wired Earphones',p:150,c:'Electronics',co:'All',n:'Mic works, minor cable wear'},
+{id:9,t:'Digital Logic Design (Morris Mano)',p:220,c:'Books',co:'EC',n:'Solved examples marked'},
+{id:10,t:'Single Bed Mattress, 4 inch',p:900,c:'Hostel',co:'All',n:'Pickup from Hostel B'},
+{id:11,t:'Database System Concepts',p:280,c:'Books',co:'IT',n:'Korth, few pages folded'},
+{id:12,t:'Computer Networks (Tanenbaum)',p:240,c:'Books',co:'IT',n:'Good condition, no torn pages'}];
+var SPOTS=[{id:'lib',n:'Library Gate',d:'Open 9 am to 8 pm',x:130,y:90},{id:'can',n:'Canteen Steps',d:'Busiest after 1 pm',x:330,y:210},{id:'hos',n:'Hostel B Lobby',d:'Evenings only',x:90,y:250},{id:'mg',n:'Main Gate Desk',d:'Security desk, open all day',x:400,y:70}];
+var COURSES=['CS','IT','EC','ME'];var CL={CS:'Computer Science',IT:'Information Technology',EC:'Electronics',ME:'Mechanical'};
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S={user:ld('tl_session',null),users:ld('tl_users',[]),cart:ld('tl_cart',[]),sale:ld('tl_sale',false),spot:ld('tl_spot','lib'),cat:'All',course:ld('tl_course','CS'),theme:ld('tl_theme','dark')};
+document.documentElement.dataset.theme=S.theme;
+var $=function(s){return document.querySelector(s)};
+function price(i){return S.sale?Math.round(i.p*.8):i.p}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
+function go(h){location.hash=h}
+function nav(r){
+ var l=function(h,t){return '<a class="l'+(r===h?' on':'')+'" href="#'+h+'">'+t+'</a>'};
+ $('#nav').innerHTML='<a class="logo" href="#home"><i></i>ThriftLoop</a>'+l('home','Home')+l('shop','Shop')+l('checkout','Cart ('+S.cart.length+')')+
+ (S.user?'<span style="color:var(--mut)">Hi, '+esc(S.user.name.split(' ')[0])+'</span><button class="btn o" id="so">Sign out</button>':'<a class="l" href="#signin">Sign in</a><a class="btn" href="#signup">Sign up</a>')+
+ '<button class="ic" id="th" aria-label="Switch between dark and light mode">'+(S.theme==='dark'?'☀':'☾')+'</button>';
+ $('#th').onclick=function(){S.theme=S.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme;sv('tl_theme',S.theme);nav(r)};
+ var so=$('#so');if(so)so.onclick=function(){S.user=null;sv('tl_session',null);toast('You’re signed out');go('home');route()};
+}
+function cardHTML(i){var a=price(i);return '<article class="card"><span class="pill">'+i.c+(i.co!=='All'?' · '+i.co:'')+'</span><h3>'+esc(i.t)+'</h3><div class="m">'+esc(i.n)+'</div><div class="pr"><b>₹'+a+'</b>'+(S.sale?'<s>₹'+i.p+'</s>':'')+'</div><button class="btn" data-add="'+i.id+'">'+(S.cart.indexOf(i.id)>-1?'In cart':'Add to cart')+'</button></article>'}
+function bindAdd(){document.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){var id=+b.dataset.add;if(S.cart.indexOf(id)<0){S.cart.push(id);sv('tl_cart',S.cart);toast('Added to cart')}nav(cur());b.textContent='In cart'}})}
+function saleBar(){return '<div class="sale"><div><h3 style="font-size:20px">Semester-end sale</h3><span style="color:var(--mut)">Seniors are leaving. Turn on 20% off every listing.</span></div><button class="sw" role="switch" aria-checked="'+S.sale+'" aria-label="Semester-end sale" id="sw"></button></div>'}
+function bindSale(r){var s=$('#sw');if(s)s.onclick=function(){S.sale=!S.sale;sv('tl_sale',S.sale);route()}}
+function mapHTML(pick){
+ var svg='<svg viewBox="0 0 480 310" role="img" aria-label="Campus map with four pickup points"><rect class="bld" x="170" y="110" width="110" height="70" rx="6"/><text class="bl" x="190" y="150">Academic block</text><rect class="bld" x="20" y="150" width="90" height="60" rx="6"/><text class="bl" x="34" y="184">Hostel A</text><rect class="bld" x="340" y="120" width="110" height="50" rx="6"/><text class="bl" x="362" y="150">Sports ground</text><path d="M20 120H460M300 20V290" stroke="var(--ln)" stroke-width="10" fill="none"/>';
+ SPOTS.forEach(function(s){svg+='<g class="pt'+(S.spot===s.id?' sel':'')+'" data-spot="'+s.id+'" tabindex="0"><circle cx="'+s.x+'" cy="'+s.y+'" r="10"/><text x="'+(s.x+16)+'" y="'+(s.y+4)+'">'+s.n+'</text></g>'});
+ svg+='</svg>';
+ var list='<div class="plist">'+SPOTS.map(function(s){return '<button data-spot="'+s.id+'" class="'+(S.spot===s.id?'sel':'')+'"><b>'+s.n+'</b><small>'+s.d+'</small></button>'}).join('')+'</div>';
+ return '<div class="mapbox">'+svg+list+'</div>'
+}
+function bindMap(){document.querySelectorAll('[data-spot]').forEach(function(e){var f=function(){S.spot=e.dataset.spot;sv('tl_spot',S.spot);document.querySelectorAll('[data-spot]').forEach(function(x){x.classList.toggle('sel',x.dataset.spot===S.spot)});var sel=$('#spotsel');if(sel)sel.value=S.spot};e.onclick=f;e.onkeydown=function(ev){if(ev.key==='Enter')f()}})}
+function home(){
+ var rec=ITEMS.filter(function(i){return i.co===S.course||(i.co==='CS'&&S.course==='IT')||(i.co==='IT'&&S.course==='CS')}).slice(0,3);
+ $('#app').innerHTML='<div class="hero"><div><h1>Buy it from a senior. <u>Pass it on</u> next year.</h1><p>Used books, hostel stuff and electronics from students at your own college. Everyone is verified with a college email, and you collect your order from a pickup point on campus.</p><div class="row"><a class="btn" href="#shop">Browse listings</a>'+(S.user?'':'<a class="btn o" href="#signup">Sign up with college email</a>')+'</div></div><div class="tagstack" aria-hidden="true"><div class="tag"><b>₹300</b><span>Cormen, Introduction to Algorithms</span></div><div class="tag"><b>₹120</b><span>Bucket and mug set</span></div><div class="tag"><b>₹650</b><span>Casio fx-991EX</span></div></div></div>'+
+ '<section>'+saleBar()+'</section>'+
+ '<section><div class="sh"><div><h2>Recommended for your course</h2><p>Books and kits that students in your branch usually need.</p></div><div class="chips" id="cr">'+COURSES.map(function(c){return '<button data-c="'+c+'" class="'+(S.course===c?'on':'')+'">'+CL[c]+'</button>'}).join('')+'</div></div><div class="grid">'+rec.map(cardHTML).join('')+'</div></section>'+
+ '<section><div class="sh"><div><h2>Pickup points on campus</h2><p>Choose where you want to meet the seller.</p></div></div>'+mapHTML()+'</section>';
+ document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){S.course=b.dataset.c;sv('tl_course',S.course);home()}});
+ bindAdd();bindSale();bindMap();
+}
+function shop(){
+ var cats=['All','Books','Hostel','Electronics'];
+ var list=ITEMS.filter(function(i){return S.cat==='All'||i.c===S.cat});
+ $('#app').innerHTML='<section><div class="sh"><div><h2>All listings</h2><p>'+list.length+' items from students on campus</p></div><div class="chips">'+cats.map(function(c){return '<button data-k="'+c+'" class="'+(S.cat===c?'on':'')+'">'+c+'</button>'}).join('')+'</div></div>'+saleBar()+'<div class="grid" style="margin-top:20px">'+list.map(cardHTML).join('')+'</div></section>';
+ document.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){S.cat=b.dataset.k;shop()}});
+ bindAdd();bindSale();
+}
+function fld(id,label,type,ph,extra){return '<div class="fld" id="f_'+id+'"><label for="'+id+'">'+label+'</label><input id="'+id+'" name="'+id+'" type="'+(type||'text')+'" placeholder="'+(ph||'')+'" '+(extra||'')+'><div class="e"></div></div>'}
+function bad(id,msg){var f=$('#f_'+id);f.classList.add('bad');f.querySelector('.e').textContent=msg;return false}
+function clr(f){f.querySelectorAll('.fld').forEach(function(x){x.classList.remove('bad')})}
+function collegeMail(v){return /^[^\s@]+@[^\s@]+\.(edu|ac\.in|edu\.in)$/i.test(v)}
+function signup(){
+ $('#app').innerHTML='<div class="auth"><h1>Join ThriftLoop</h1><p>Use your college email. Only students can buy and sell here.</p><form class="f" id="fm" novalidate>'+fld('name','Full name','text','Riya Sharma','autocomplete="name"')+fld('email','College email','email','riya@college.edu','autocomplete="email"')+'<div class="fld" id="f_course"><label for="course">Your course</label><select id="course"><option value="CS">Computer Science</option><option value="IT">Information Technology</option><option value="EC">Electronics</option><option value="ME">Mechanical</option></select></div>'+fld('pw','Password','password','At least 6 characters','autocomplete="new-password"')+'<button class="btn" type="submit">Create account</button></form><p style="margin-top:16px;color:var(--mut)">Already have an account? <a href="#signin">Sign in</a></p></div>';
+ $('#fm').onsubmit=function(e){e.preventDefault();var f=e.target;clr(f);var ok=true,n=$('#name').value.trim(),m=$('#email').value.trim().toLowerCase(),p=$('#pw').value;
+  if(n.length<2)ok=bad('name','Enter your full name.');
+  if(!collegeMail(m))ok=bad('email','Use your college email, for example name@college.edu.');
+  else if(S.users.some(function(u){return u.email===m}))ok=bad('email','This email already has an account. Sign in instead.');
+  if(p.length<6)ok=bad('pw','Password needs at least 6 characters.');
+  if(!ok)return;
+  var u={name:n,email:m,pw:p,course:$('#course').value};S.users.push(u);sv('tl_users',S.users);S.user={name:n,email:m};S.course=u.course;sv('tl_course',S.course);sv('tl_session',S.user);toast('Email verified. Welcome, '+n.split(' ')[0]);go('home')}
+}
+function signin(){
+ $('#app').innerHTML='<div class="auth"><h1>Welcome back</h1><p>Sign in with your college email.</p><form class="f" id="fm" novalidate>'+fld('email','College email','email','riya@college.edu','autocomplete="email"')+fld('pw','Password','password','','autocomplete="current-password"')+'<button class="btn" type="submit">Sign in</button></form><p style="margin-top:16px;color:var(--mut)">New here? <a href="#signup">Create an account</a></p></div>';
+ $('#fm').onsubmit=function(e){e.preventDefault();clr(e.target);var m=$('#email').value.trim().toLowerCase(),p=$('#pw').value;
+  var u=S.users.filter(function(x){return x.email===m})[0];
+  if(!collegeMail(m))return bad('email','Enter the college email you signed up with.');
+  if(!u)return bad('email','No account with this email. Sign up first.');
+  if(u.pw!==p)return bad('pw','Wrong password. Try again.');
+  S.user={name:u.name,email:u.email};S.course=u.course;sv('tl_session',S.user);toast('Signed in');go('shop')}
+}
+var done=null;
+function checkout(){
+ if(done){var d=done;done=null;$('#app').innerHTML='<div class="ok"><div class="ring">✓</div><h1>Order placed</h1><p style="color:var(--mut)">Order <b style="color:var(--tx)">'+d.id+'</b> for ₹'+d.total+'. Collect it from <b style="color:var(--tx)">'+d.spot+'</b>. The seller will message you on '+esc(d.phone)+' to fix a time.</p><div class="row" style="justify-content:center;margin-top:20px"><a class="btn" href="#shop">Keep shopping</a></div></div>';return}
+ var items=S.cart.map(function(id){return ITEMS.filter(function(i){return i.id===id})[0]});
+ if(!items.length){$('#app').innerHTML='<div class="empty"><h2 style="color:var(--tx);font-size:30px">Your cart is empty</h2><p>Add a book or two, then come back here to pay.</p><a class="btn" href="#shop">Browse listings</a></div>';return}
+ if(!S.user){$('#app').innerHTML='<div class="empty"><h2 style="color:var(--tx);font-size:30px">Sign in to check out</h2><p>We need your college email so sellers know you’re on campus.</p><a class="btn" href="#signin">Sign in</a></div>';return}
+ var sub=items.reduce(function(a,i){return a+price(i)},0),fee=Math.round(sub*.02),tot=sub+fee;
+ $('#app').innerHTML='<div class="co"><form id="fm" novalidate><div class="box"><h2>Your details</h2><div class="f">'+fld('name','Full name','text','','autocomplete="name" value="'+esc(S.user.name)+'"')+'<div class="two">'+fld('phone','Phone number','tel','10 digit mobile','autocomplete="tel"')+fld('em','College email','email','','value="'+esc(S.user.email)+'" readonly')+'</div>'+fld('addr','Address','text','Hostel block, room number or street','autocomplete="street-address"')+'<div class="two">'+fld('city','City','text','','autocomplete="address-level2"')+fld('pin','PIN code','text','6 digits','inputmode="numeric" maxlength="6"')+'</div><div class="fld"><label for="spotsel">Pickup point</label><select id="spotsel">'+SPOTS.map(function(s){return '<option value="'+s.id+'"'+(s.id===S.spot?' selected':'')+'>'+s.n+'</option>'}).join('')+'</select></div></div></div>'+
+ '<div class="box"><h2>Payment</h2><div class="pay"><label><input type="radio" name="pm" value="upi" checked>UPI</label><label><input type="radio" name="pm" value="card">Card</label><label><input type="radio" name="pm" value="cod">Pay at pickup</label></div><div id="pf" class="f"></div></div></form>'+
+ '<aside class="box" style="position:sticky;top:16px"><h2>Order summary</h2>'+items.map(function(i){return '<div class="li"><div>'+esc(i.t)+'<br><button data-rm="'+i.id+'">Remove</button></div><b>₹'+price(i)+'</b></div>'}).join('')+'<div class="tot" style="margin-top:10px"><span>Items</span><span>₹'+sub+'</span></div><div class="tot"><span>Platform fee (2%)</span><span>₹'+fee+'</span></div><div class="tot g"><span>Total</span><span>₹'+tot+'</span></div><button class="btn" style="width:100%;margin-top:16px" id="pay">Pay ₹'+tot+'</button></aside></div>';
+ function pf(){var v=document.querySelector('[name=pm]:checked').value;$('#pf').innerHTML=v==='upi'?fld('upi','UPI ID','text','name@okbank'):v==='card'?fld('cn','Card number','text','1234 5678 9012 3456','inputmode="numeric" maxlength="19" autocomplete="cc-number"')+fld('cname','Name on card','text','','autocomplete="cc-name"')+'<div class="two">'+fld('exp','Expiry (MM/YY)','text','08/28','maxlength="5" autocomplete="cc-exp"')+fld('cvv','CVV','password','','maxlength="3" inputmode="numeric" autocomplete="cc-csc"')+'</div>':'<p style="margin:0;color:var(--mut)">Keep exact cash ready. You pay the seller when you collect the item.</p>';
+  var cn=$('#cn');if(cn)cn.oninput=function(){cn.value=cn.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()}}
+ document.querySelectorAll('[name=pm]').forEach(function(r){r.onchange=pf});pf();
+ $('#spotsel').onchange=function(){S.spot=this.value;sv('tl_spot',S.spot)};
+ document.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){S.cart=S.cart.filter(function(x){return x!==+b.dataset.rm});sv('tl_cart',S.cart);route()}});
+ $('#pay').onclick=function(){var f=$('#fm');clr(f);var ok=true,g=function(i){return $('#'+i)?$('#'+i).value.trim():''},v=document.querySelector('[name=pm]:checked').value;
+  if(g('name').length<2)ok=bad('name','Enter your full name.');
+  if(!/^[6-9]\d{9}$/.test(g('phone')))ok=bad('phone','Enter a 10 digit Indian mobile number.');
+  if(g('addr').length<5)ok=bad('addr','Enter your hostel block and room, or street address.');
+  if(g('city').length<2)ok=bad('city','Enter your city.');
+  if(!/^\d{6}$/.test(g('pin')))ok=bad('pin','PIN code must be 6 digits.');
+  if(v==='upi'&&!/^[\w.\-]{2,}@[a-z]{2,}$/i.test(g('upi')))ok=bad('upi','Enter a valid UPI ID like name@okbank.');
+  if(v==='card'){if(g('cn').replace(/\s/g,'').length!==16)ok=bad('cn','Card number must be 16 digits.');
+   if(g('cname').length<2)ok=bad('cname','Enter the name printed on the card.');
+   if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(g('exp')))ok=bad('exp','Use MM/YY.');
+   if(!/^\d{3}$/.test(g('cvv')))ok=bad('cvv','CVV is 3 digits.')}
+  if(!ok){toast('Fix the highlighted fields');return}
+  var sp=SPOTS.filter(function(s){return s.id===$('#spotsel').value})[0].n;
+  done={id:'TL'+Math.floor(10000+Math.random()*90000),total:tot,spot:sp,phone:g('phone')};S.cart=[];sv('tl_cart',S.cart);route()}
+}
+function cur(){return (location.hash||'#home').slice(1)}
+function route(){var r=cur(),m={home:home,shop:shop,checkout:checkout,signin:signin,signup:signup};if(!m[r])r='home';nav(r);m[r]();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
